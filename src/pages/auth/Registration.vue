@@ -1,0 +1,169 @@
+<script setup>
+import ButtonComponent from "../../components/button/ButtonComponent.vue";
+import MyStrikeThroughBehindWord from "../../components/decoration/MyStrikeThroughBehindWord.vue";
+import InputComponent from "../../components/input/InputComponent.vue";
+import {reactive, ref} from "vue";
+import useFileStore from "../../store/file/useFileStore.js";
+import useAuthStore from "../../store/auth/useAuthStore.js";
+import {useRouter} from "vue-router";
+import registrationValidator from "../../util/validator/domain/auth/registrationValidator.js";
+import useMyErrorStore from "../../store/error/useMyErrorStore.js";
+
+const router = useRouter();
+const fileStore = useFileStore();
+const authStore = useAuthStore();
+const myErrorStore = useMyErrorStore();
+
+const preview = ref(null);
+const selectedFile = ref(null);
+const registrationData = reactive({
+  email: '',
+  password: '',
+  passwordChk: '',
+  nick: '',
+  profile: '',
+});
+
+const handleSubmit = async () => {
+  // 유효성 검사
+  const validationList = [
+    registrationValidator.email(registrationData.email),
+    registrationValidator.password(registrationData.password),
+    registrationValidator.passwordChk(registrationData.password, registrationData.passwordChk),
+    registrationValidator.nick(registrationData.nick),
+    // ---------------- delete ----------------
+    // registrationValidator.profile(registrationData.profile),
+    // ---------------- delete ----------------
+  ];
+
+  const errorList = validationList.filter(val => val);
+  
+  if (errorList.length > 0) {
+    alert(errorList.join('\n'));
+    return;
+  }
+  
+  try {
+    registrationData.profile = await fileStore.uploadFileProfile(selectedFile.value);
+    
+    if (!registrationData.profile) {
+      alert("파일 업로드 실패");
+    }
+    
+    await authStore.registration(registrationData);
+    alert("회원가입에 성공했습니다.");
+    router.replace('/login');
+  } catch(error) {
+    const data = error.response.data;
+    if(data.code === 'E11') {
+      alert(data.data);
+    } else if(data.code === 'E21') {
+      alert('잘못된 양식입니다.');
+    } else {
+      myErrorStore.setErrorInfo(error);
+      router.replace('/error');
+    }
+  }
+}
+
+const handleChangeProfile = async (e) => {
+  const file = e.target.files[0];
+  
+  if (file) {
+    if (preview.value) {
+      // 기존에 생성된 메모리 URL이 있다면 해제
+      URL.revokeObjectURL(preview.value);
+    }
+
+    // ---------------- delete ----------------
+    // API 서버에 파일 저장 요청
+    // const fileUri = await fileStore.uploadFileProfile(file); 
+    
+    // if (fileUri) {
+    //   registrationData.profile = fileUri;
+    //   selectedFile.value = file;
+    //  
+    //   // 파일 객체를 브라우저에서 접근 가능한 임시 URL로 변환
+    //   preview.value = URL.createObjectURL(file);
+    // }
+    // ---------------- delete ----------------
+    selectedFile.value = file;
+    preview.value = URL.createObjectURL(file);
+  }
+}
+</script>
+
+<template>
+  <form @submit.prevent="handleSubmit">
+    <InputComponent
+      :type="'email'"
+      :placeholder="'Email'"
+      :readonly="false"
+      :required="true"
+      v-model="registrationData.email"
+    ></InputComponent>
+    <InputComponent
+      :type="'password'"
+      :placeholder="'Password'"
+      :readonly="false"
+      :required="true"
+      v-model="registrationData.password"
+    ></InputComponent>
+    <InputComponent
+      :type="'password'"
+      :placeholder="'PasswordCheck'"
+      :readonly="false"
+      :required="true"
+      v-model="registrationData.passwordChk"
+    ></InputComponent>
+    <InputComponent
+      :type="'nickname'"
+      :placeholder="'nickname'"
+      :readonly="false"
+      :required="true"
+      v-model="registrationData.nick"
+    ></InputComponent>
+    
+    <div class="preview"
+         v-if="preview"
+         :style="{backgroundImage: `url(${preview})`}"
+    ></div>
+    <input type="file"
+           @change="handleChangeProfile">
+    
+    <MyStrikeThroughBehindWord
+      :content="'or'"
+    ></MyStrikeThroughBehindWord>
+
+    <ButtonComponent
+      :btnType="'submit'"
+      :color="'black'"
+      :size="'middle'"
+      :content="'Sign Up'"
+    ></ButtonComponent>
+  </form>
+</template>
+
+<style scoped>
+#file {
+  display: none;
+}
+
+form {
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.preview {
+  width: 70px;
+  height: 70px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  border-radius: 50%;
+  border: 1px solid gray;
+}
+</style>
