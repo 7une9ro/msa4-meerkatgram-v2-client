@@ -33,7 +33,7 @@ const usePostIndexStore = defineStore(
 
           const response = await myAxios.get(url, {params});
           const data = response.data.data;
-          isLastPage.value = data.lastPage;
+          isLastPage.value = data.isLastPage;
           items.value.push(...data.posts);
 
           currentPage.value++;

@@ -7,6 +7,8 @@ import {useRoute, useRouter} from "vue-router";
 import postCreateValidator from "../../util/validator/domain/post/postCreateValidator.js";
 import ButtonComponent from "../../components/button/ButtonComponent.vue";
 import {usePostStatisticsStore} from "../../store/post/usePostStatisticsStore.js";
+import FileInputComponent from "../../components/input/FileInputComponent.vue";
+import TextAreaComponent from "../../components/input/TextAreaComponent.vue";
 
 const router = useRouter();
 const fileStore = useFileStore();
@@ -21,12 +23,6 @@ const createPostData = reactive({
 });
 
 const handleSubmit = async () => {
-  // 유효성 검사
-  const validationList = [
-    // postCreateValidator.content(createPostData.content),
-    postCreateValidator.image(createPostData.image),
-  ];
-
   try {
     createPostData.image = await fileStore.uploadFilePost(selectedFile.value);
     if (!createPostData.image) {
@@ -37,39 +33,20 @@ const handleSubmit = async () => {
     postStatisticsStore.incrementPostCount();
 
     alert("게시물이 성공적으로 작성되었습니다.");
-    router.replace(`/posts/${result}`);
+    router.replace(`/posts/${result.id}`);
   } catch (error) {
     alert('게시글 생성 실패');
   }
 };
 
-const handleChangeImage = async (e) => {
-  const file = e.target.files[0];
-
-  if (file) {
-    if (preview.value) {
-      // 기존에 생성된 메모리 URL이 있다면 해제
-      URL.revokeObjectURL(preview.value);
-    }
-
-    // API 서버에 파일 저장 요청
-    const fileUri = await fileStore.uploadFilePost(file);
-
-    if (fileUri) {
-      createPostData.image = fileUri;
-      selectedFile.value = file;
-
-      // 파일 객체를 브라우저에서 접근 가능한 임시 URL로 변환
-      preview.value = URL.createObjectURL(file);
-    }
-  }
-};
-
+// 파일 변경 감시자
 watch(selectedFile, async () => {
   if (selectedFile.value) {
     if (preview.value) {
+      // 기존에 생성된 메모리 URL이 있다면 해제 (메모리 누수 방지)
       URL.revokeObjectURL(preview.value);
     }
+    // 파일 객체를 브라우저에서 접근 가능한 임시URL로 변환
     preview.value = URL.createObjectURL(selectedFile.value);
   }
 })
@@ -77,23 +54,24 @@ watch(selectedFile, async () => {
 </script>
 
 <template>
-  <form @submit.prevent="handleSubmit"
-  >
-    <div class="post-box">
-      <div class="image-box">
-        <input type="file"
-               @change="handleChangeImage">
-        <div class="preview"
-             v-if="preview"
-             :style="{backgroundImage: `url(${preview})`}"
-        ></div>
-      </div>
-      <textarea
-        class="content"
-        v-model="createPostData.content"
-        placeholder="여기에 입력하세요..."
-      ></textarea>
-    </div>
+  <form @submit.prevent="handleSubmit">
+    <TextAreaComponent
+      :placeholder="'여기에 입력하세요...'"
+      :readonly="false"
+      :required="true"
+      v-model="createPostData.content"
+    ></TextAreaComponent>
+          
+    <FileInputComponent
+      :required="true"
+      v-model="selectedFile"
+    ></FileInputComponent>
+
+    <div class="preview"
+         v-if="preview"
+         :style="{backgroundImage: `url(${preview})`}"
+    ></div>
+    
     <ButtonComponent
       :btnType="'submit'"
       :color="'black'"
@@ -125,17 +103,6 @@ form {
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
-
-.content {
-  min-width: 100px;
-  max-width: 100% !important;
-  resize: block;
-  overflow-y: auto;
-
-  /* CSS 범위 내에서 useTextareaAutosize가 계산을 처리 */
-  min-height: 250px;
-  max-height: 100% !important;
 }
 
 .preview {

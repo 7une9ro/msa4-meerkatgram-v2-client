@@ -31,9 +31,6 @@ const handleSubmit = async () => {
     registrationValidator.password(registrationData.password),
     registrationValidator.passwordChk(registrationData.password, registrationData.passwordChk),
     registrationValidator.nick(registrationData.nick),
-    // ---------------- delete ----------------
-    // registrationValidator.profile(registrationData.profile),
-    // ---------------- delete ----------------
   ];
 
   const errorList = validationList.filter(val => val);
@@ -48,6 +45,7 @@ const handleSubmit = async () => {
     
     if (!registrationData.profile) {
       alert("파일 업로드 실패");
+      return;
     }
     
     await authStore.registration(registrationData);
@@ -74,19 +72,6 @@ const handleChangeProfile = async (e) => {
       // 기존에 생성된 메모리 URL이 있다면 해제
       URL.revokeObjectURL(preview.value);
     }
-
-    // ---------------- delete ----------------
-    // API 서버에 파일 저장 요청
-    // const fileUri = await fileStore.uploadFileProfile(file); 
-    
-    // if (fileUri) {
-    //   registrationData.profile = fileUri;
-    //   selectedFile.value = file;
-    //  
-    //   // 파일 객체를 브라우저에서 접근 가능한 임시 URL로 변환
-    //   preview.value = URL.createObjectURL(file);
-    // }
-    // ---------------- delete ----------------
     selectedFile.value = file;
     preview.value = URL.createObjectURL(file);
   }

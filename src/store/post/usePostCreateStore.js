@@ -14,7 +14,7 @@ const usePostCreateStore = defineStore('postCreateStore', () => {
 
       const res = await myAxios.post(url, data);
       
-      return res.data.data.id;
+      return res.data.data;
     } catch (error) {
       console.error(error);
       throw error;
