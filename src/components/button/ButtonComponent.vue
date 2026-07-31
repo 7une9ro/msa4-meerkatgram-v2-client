@@ -2,19 +2,25 @@
 defineProps({
   'btnType': {
     type: String,
-    default: 'button'
-  }, // 'button', 'submit', 'reset'
-  'size': String, // 'big', 'middle', 'small'
-  'color': String, // 'black', 'white', 'gray'
-  'content': String
+    default: 'button' // 'button', 'submit', 'reset'
+  }, 
+  'btnSize': String, // 'big', 'middle', 'small'
+  'btnStyle': {
+    type: String, 
+    default: '' // 'black', 'white', 'gray', 'kakao', 'google', 'naver'
+  },
+  'btnContent': {
+    type: String,
+    default: ''
+  },
 });
 </script>
 
 <template>
   <button 
     :type="btnType"
-    :class="[color, size]"  
-  >{{ content }}
+    :class="[btnStyle, btnSize]"  
+  >{{ btnContent }}
   </button>
 </template>
 
@@ -26,6 +32,9 @@ button {
   align-items: center;
   border: none;
   cursor: pointer;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
 }
 
 .big {
@@ -59,5 +68,9 @@ button {
 .gray {
   background-color: var(--personal-color-gray);
   color: var(--personal-color-white);
+}
+
+.kakao {
+  background-image: url("/icons/kakao_login_large_narrow.png");
 }
 </style>

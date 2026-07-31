@@ -45,9 +45,9 @@ onBeforeUnmount(postIndexStore.clearPostIndex);
   </div>
   <ButtonComponent
     v-if="!postIndexStore.isLastPage"
-    :color="'gray'"
-    :size="'big'"
-    :content="'Show more posts from June'"
+    :btnStyle="'gray'"
+    :btnSize="'big'"
+    :btnContent="'Show more posts from June'"
     @click="getNextPage()"
   />
 </template>

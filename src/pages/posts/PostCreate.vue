@@ -74,9 +74,9 @@ watch(selectedFile, async () => {
     
     <ButtonComponent
       :btnType="'submit'"
-      :color="'black'"
-      :size="'middle'"
-      :content="'create'"
+      :btnStyle="'black'"
+      :btnSize="'middle'"
+      :btnContent="'create'"
     ></ButtonComponent>
   </form>
 </template>

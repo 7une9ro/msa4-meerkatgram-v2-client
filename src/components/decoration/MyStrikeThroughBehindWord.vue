@@ -22,6 +22,6 @@ span::before, span::after {
   content: "";
   flex: 1;
   height: 1px;
-  background-size: var(--personal-color-gray);
+  background-color: var(--personal-color-gray);
 }
 </style>

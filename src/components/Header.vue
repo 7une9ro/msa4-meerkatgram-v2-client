@@ -32,23 +32,23 @@ const logout = async () => {
     <div class="btn-box">
       <ButtonComponent
         v-if="!authStore.isLoggedIn"
-        :content="'Sign In'"
-        :color="'gray'"
-        :size="'small'"
+        :btnContent="'Sign In'"
+        :btnStyle="'gray'"
+        :btnSize="'small'"
         @click="redirectLogin"
       />
       <ButtonComponent
         v-if="!authStore.isLoggedIn"
-        :content="'Sign Up'"
-        :color="'white'"
-        :size="'small'" 
+        :btnContent="'Sign Up'"
+        :btnStyle="'white'"
+        :btnSize="'small'" 
         @click="redirectRegistration"
       />
       <ButtonComponent
         v-if="authStore.isLoggedIn"
-        :content="'Logout'"
-        :color="'black'"
-        :size="'small'"
+        :btnContent="'Logout'"
+        :btnStyle="'black'"
+        :btnSize="'small'"
         @click="logout"
       />
     </div>

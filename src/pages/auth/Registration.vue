@@ -117,14 +117,14 @@ const handleChangeProfile = async (e) => {
            @change="handleChangeProfile">
     
     <MyStrikeThroughBehindWord
-      :content="'or'"
+      :btnContent="'or'"
     ></MyStrikeThroughBehindWord>
 
     <ButtonComponent
       :btnType="'submit'"
-      :color="'black'"
-      :size="'middle'"
-      :content="'Sign Up'"
+      :btnStyle="'black'"
+      :btnSize="'middle'"
+      :btnContent="'Sign Up'"
     ></ButtonComponent>
   </form>
 </template>

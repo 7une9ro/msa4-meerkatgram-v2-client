@@ -48,6 +48,10 @@ const handleSubmit = async () => {
     alert(`${validatedEmail}\n${validatedPassword}`);
   }
 };
+
+const socialLogin = (provider) => {
+  window.location.href = `${import.meta.env.VITE_API_BASE_URL}/api/auth/oauth2/authorization/${provider}`;
+}
 </script>
 
 <template>
@@ -67,17 +71,24 @@ const handleSubmit = async () => {
       :required="true"
       v-model="loginForm.password"
     ></InputComponent>
+
+    <ButtonComponent
+      :btnType="'submit'"
+      :btnStyle="'gray'"
+      :btnSize="'middle'"
+      :btnContent="'Log In'"
+    ></ButtonComponent>
+
+    <ButtonComponent
+      :btnType="'button'"
+      :btnStyle="'kakao'"
+      :btnSize="'middle'"
+      @click="socialLogin('kakao')"
+    ></ButtonComponent>
     
     <MyStrikeThroughBehindWord
       :content="'or'"
     ></MyStrikeThroughBehindWord>
-    
-    <ButtonComponent
-      :btnType="'submit'"
-      :color="'gray'"
-      :size="'middle'"
-      :content="'Log In'"
-    ></ButtonComponent>
   </form>
 </template>
 
@@ -87,6 +98,6 @@ form {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
 }
 </style>

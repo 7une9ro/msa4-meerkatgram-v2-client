@@ -21,9 +21,9 @@ const redirectMain = () => {
   <h2>아래 버튼을 누르시면 메인 페이지로 이동합니다.</h2>
   <br>
   <ButtonComponent
-    :size="'middle'"
-    :color="'gray'"
-    :content="'Main page'" 
+    :btnSize="'middle'"
+    :btnStyle="'gray'"
+    :btnContent="'Main page'" 
     @click="redirectMain()"
   />
 </template>

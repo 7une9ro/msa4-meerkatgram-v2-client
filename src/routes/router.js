@@ -7,6 +7,7 @@ import Registration from "../pages/auth/Registration.vue";
 import MyError from "../pages/errors/MyError.vue";
 import PostCreate from "../pages/posts/PostCreate.vue";
 import {usePostStatisticsStore} from "../store/post/usePostStatisticsStore.js";
+import OAuth2Callback from "../pages/auth/OAuth2Callback.vue";
 
 const setMeta = (isAuthenticated, isGuestOnly) => {
   return {
@@ -46,6 +47,11 @@ const routes = [
     path: '/registration',
     component: Registration,
     meta: setMeta(false, true),
+  },
+  {
+    path: '/oauth2/callback',
+    component: OAuth2Callback,
+    meta: setMeta(false, false),
   },
   // 에러 관련
   {
