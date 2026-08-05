@@ -52,7 +52,7 @@ const useMyErrorStore = defineStore(
       // 3. Actions (function)
       setErrorInfo,
       clearErrorInfo,
-      createErrorRedirection,
+      createErrorWithCodeAndMessage,
     }
   }
 );
